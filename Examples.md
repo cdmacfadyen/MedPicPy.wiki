@@ -119,6 +119,7 @@ import medpicpy as med
 
 # read in one of the csvs
 df = pd.read_csv("colonography/large_polyps.csv")
+
 # find the paths that start with the patient ID's and contain "PRONE"
 paths = med.get_paths_from_ids("colonography/CT COLONOGRAPHY/",
     df["TCIA Number"],
@@ -146,7 +147,8 @@ filtered_slices = med.load_specific_slices_from_series(paths,
     slices_to_take)
 
 # display one of the images
-ax[0,0].imshow(filtered_slices[0], cmap="gray")
+fig, ax = plt.subplots()
+ax.imshow(filtered_slices[0], cmap="gray")
 plt.show()
 ```
 
