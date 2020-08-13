@@ -3,8 +3,7 @@ Table of Contents
 
 * [mini-MIAS Breast Cancer Classification](#mini-mias-breast-cancer-classification)
     * [Full Script](#full-script)
-* [CT Colonoscopy Dataset](#ct-colonoscopy-dataset)
-
+* [CT Colonography Dataset](#ct-colonography-dataset)
 
 ## mini-MIAS Breast Cancer Classification
 
@@ -47,7 +46,9 @@ xs, ys, widths, heights = med.load_bounding_boxes_from_csv(
     y_scale_factor=y_scale_factor
 )
 ```
-Now we have all of the information we could want to do a machine learning project.
+You will probably want to convert your class data to a one-hot array, 
+sklearn's [OneHotEncoder](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html#sklearn.preprocessing.OneHotEncoder) is 
+useful for this. 
 ### Full Script
 See the full script here with a some simple visualisation code at the end.
 ```python
