@@ -1,3 +1,10 @@
+Table of Contents
+=================
+
+* [mini-MIAS Breast Cancer Classification](#mini-mias-breast-cancer-classification)
+    * [Full Script](#full-script)
+* [CT Colonoscopy Dataset](#ct-colonoscopy-dataset)
+
 
 ## mini-MIAS Breast Cancer Classification
 
@@ -40,12 +47,43 @@ xs, ys, widths, heights = med.load_bounding_boxes_from_csv(
     y_scale_factor=y_scale_factor
 )
 ```
-Now we have all of the information we could want to do a machine learning project. You can visualise any of the images with this code to make sure everything looks right. 
+Now we have all of the information we could want to do a machine learning project.
+### Full Script
+See the full script here with a some simple visualisation code at the end.
 ```python
+import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 
-image = images[0]
+import MedPicPy.medpicpy as med
+
+description = pd.read_csv("mini-MIAS/data.txt", header=None, delim_whitespace=True) # delim whitespace because the data is space separated
+
+description[0] = description[0].apply(lambda x : "{}.pgm".format(x))
+array = med.load_images_from_csv(description, 0, "mini-MIAS/", (224, 224))
+
+
+description[4] = pd.to_numeric(description[4], errors="coerce")
+description[5] = pd.to_numeric(description[5], errors="coerce")
+
+classes = description[3]
+classes = classes.fillna("N")   # N for normal
+
+x_scale_factor = 224 / 1024
+y_scale_factor = 224 / 1024
+
+xs, ys, widths, heights = med.load_bounding_boxes_from_csv(
+    description, 
+    4, 
+    5, 
+    6, 
+    6, 
+    x_scale_factor=x_scale_factor, 
+    y_scale_factor=y_scale_factor
+)
+
+print(classes)
+image = array[0]
 
 fig, ax = plt.subplots()
 
@@ -57,8 +95,9 @@ bbox = patches.Circle((xs[0], ys[0]), widths[0],
 
 ax.add_patch(bbox)
 plt.show()
+
 ``` 
 
 
-### CT Colonoscopy Dataset
+## CT Colonoscopy Dataset
 This dataset was taken from [the Cancer Imaging Archive](https://wiki.cancerimagingarchive.net/display/Public/CT+COLONOGRAPHY). It is a large dataset so you might want to download a subset of the data. The metadata is contained in three `.xlsx` files so first they should be exported to `.csv` files so they can be easily parsed. The metadata tells us which slices in the CT scans contain polyps (if any). We can use this information along with the `load_specific_slices_from_series` function to load in  these slices for use in a 2D classification model. 
