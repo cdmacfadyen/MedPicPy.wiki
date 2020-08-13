@@ -3,7 +3,7 @@ Table of Contents
 
 * [mini-MIAS Breast Cancer Classification](#mini-mias-breast-cancer-classification)
     * [Full Script](#full-script)
-* [CT Colonoscopy Dataset](#ct-colonoscopy-dataset)
+* [CT Colonography Dataset](#ct-colonography -dataset)
 
 
 ## mini-MIAS Breast Cancer Classification
