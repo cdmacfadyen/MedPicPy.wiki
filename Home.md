@@ -1,1 +1,1 @@
-Welcome to the MedPicPy wiki!
+Welcome to the MedPicPy wiki! Check out the examples in the sidebar. 
