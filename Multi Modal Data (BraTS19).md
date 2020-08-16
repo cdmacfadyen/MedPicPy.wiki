@@ -82,6 +82,8 @@ print("masks shape: ", masks.shape)
 
 This data could be fed into e.g. a network using 
 keras Conv3D layers. I assume pytorch provides something similar. 
+
+### Conversion from 3D scan to 2D
 If you want to use this data in something like a 2D 
 U-Net you would want to flatten the first two dimensions 
 like so: 
