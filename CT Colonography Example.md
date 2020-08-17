@@ -8,7 +8,12 @@ We can see from the directory
 structure that every patient ID is a directory, and this directory
 contains a few other directories for different kinds of scans (modalities). 
 This is a common dataset structure (especially with TCIA datasets) and MedPicPy provides a function that takes a list of directories (in this case that would be the patient ids) and finds the paths to the image files within them. 
-We can pass a filter on the path that allows us to choose only one modality. 
+We can pass a filter on the path that allows us to choose only one modality.
+
+Another thing to be aware of is that DICOM series 
+are spread over multiple files, so we need to set
+`read_individual_files=False` so we are getting directories 
+rather than individual .dcm files.
 ```python
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -21,7 +26,8 @@ df = pd.read_csv("colonography/large_polyps.csv")
 # find the paths that start with the patient ID's and contain "PRONE"
 paths = med.get_paths_from_ids("colonography/CT COLONOGRAPHY/",
     df["TCIA Number"],
-    path_filters=["PRONE"])
+    path_filters=["PRONE"],
+    read_individual_files=False)
 
 # if you didn't download the full dataset
 # you will need to find remove results that don't have scans
