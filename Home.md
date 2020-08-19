@@ -19,3 +19,7 @@ numpy format, ready to be used in a machine learning model.
 See the examples in the sidebar for more information or 
 the [API Reference](https://cdmacfadyen.github.io/MedPicPy/) for detailed 
 documentation.
+
+## FAQs
+This section will be updated when there are some 
+frequently asked questions.
