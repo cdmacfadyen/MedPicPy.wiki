@@ -1,9 +1,9 @@
-# Wiki
-This is the MedPicPy wiki. Check out the examples in the sidebar. 
-
+# MedPicPy Wiki
 MedPicPy is a library designed to abstract over 
 reading in medical imaging data, which can have varying file 
-formats and dataset structures. 
+formats and dataset structures. There is a toy example 
+below and several examples of how MedPicPy can be used 
+on real datasets in the sidebar.
 
 
 ## Basic Usage
