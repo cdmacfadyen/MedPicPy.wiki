@@ -64,7 +64,7 @@ print(image_paths)
 slice_output_shape = (128, 128) # whatever size of image the model expects
 slices_to_take = range(60, 100) # extract the middle part of the scan
 
-images = med.load_scans_from_paths(
+images = med.load_series_from_paths(
     paths, 
     slice_output_shape,
     slices_to_take

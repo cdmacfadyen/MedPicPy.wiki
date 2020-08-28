@@ -41,7 +41,7 @@ paths_for_modalities = [
 # which slices to take from the scan. 
 # in this example we cut out slices 60 to 80, so 20 slices
 images = [
-    med.load_scans_from_paths(paths, (128, 128), range(60, 80))
+    med.load_series_from_paths(paths, (128, 128), range(60, 80))
     for paths in paths_for_modalities
 ]
 
@@ -50,7 +50,7 @@ for i in range(0, len(images)):
 # (259, 20, 128, 128)
 ```
 We fed the array we got from the paths function straight 
-into load_scans_from_paths which gives us 
+into load_series_from_paths which gives us 
 4 arrays, one for each modality. MedPicPy 
 provides a stack_modalities function which takes
 these arrays and stacks them on top of 
@@ -70,7 +70,7 @@ mask_paths = med.get_paths_from_ids(
     path_filters=["seg"]
 )
 
-masks = med.load_scans_from_paths(
+masks = med.load_series_from_paths(
     mask_paths,
     (128, 128),
     range(60, 80)
@@ -116,7 +116,7 @@ paths_for_modalities = [
 ) for modality in filters]
 
 images = [
-    med.load_scans_from_paths(paths, (128, 128), range(60, 80))
+    med.load_series_from_paths(paths, (128, 128), range(60, 80))
     for paths in paths_for_modalities
 ]
 
@@ -134,7 +134,7 @@ mask_paths = med.get_paths_from_ids(
     path_filters=["seg"]
 )
 
-masks = med.load_scans_from_paths(
+masks = med.load_series_from_paths(
     mask_paths,
     (128, 128),
     range(60, 80)
