@@ -3,7 +3,9 @@ MedPicPy is a library designed to abstract over
 reading in medical imaging data, which can have varying file 
 formats and dataset structures. There is a toy example 
 below and several examples of how MedPicPy can be used 
-on real datasets in the sidebar.
+on real datasets in the sidebar. The MedPicPy config module 
+provides some optional functionality that will probably 
+be desired for any machine learning projects (e.g. feature scaling).
 
 
 ## Basic Usage
